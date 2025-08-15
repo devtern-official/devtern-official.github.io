@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Devtern — Training & Internships for CSE</title>
+    <meta
+      name="description"
+      content="Hands-on training, real internships, and career guidance for BTech CSE students."
+    />
+    <style>
+      /* =========================
+     THEME + RESET
+  ==========================*/
+      :root {
+        --bg: #0b1220;
+        --card: #121a2b;
+        --muted: #9fb0ce;
+        --text: #e6eefc;
+        --primary: #4f8cff; /* brand blue */
+        --primary-2: #9a6bff; /* cyber purple */
+        --accent: #19d1a6; /* mint */
+        --ring: rgba(79, 140, 255, 0.35);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --radius: 16px;
+        --radius-sm: 12px;
+        --gap: 22px;
+      }
+      :root.light {
+        --bg: #f7f9ff;
+        --card: #ffffff;
+        --muted: #50607a;
+        --text: #0d1421;
+        --primary: #2a62ff;
+        --primary-2: #6a33ff;
+        --accent: #0ebf9b;
+        --ring: rgba(42, 98, 255, 0.25);
+        --shadow: 0 10px 30px rgba(20, 32, 70, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, Inter, Segoe UI, Roboto,
+          "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+        background-blend-mode: screen, screen, normal, normal;
+        letter-spacing: 0.2px;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Utility */
+      .container {
+        width: min(1200px, 92vw);
+        margin: 0 auto;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--primary), var(--primary-2));
+        color: white;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        font-size: 0.8rem;
+        box-shadow: 0 6px 20px rgba(79, 140, 255, 0.35);
+      }
+      .section {
+        padding: 88px 0;
+        position: relative;
+        min-height: 100vh;
+      }
+      .title {
+        font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.4rem);
+        margin: 14px 0 10px;
+      }
+      .subtitle {
+        color: var(--muted);
+        max-width: 800px;
+      }
+
+      /* =========================
+     NAV
+  ==========================*/
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        background: linear-gradient(
+          180deg,
+          rgba(14, 22, 38, 0.6),
+          rgba(14, 22, 38, 0.25)
+        );
+        border-bottom: 1px solid rgba(158, 173, 209, 0.12);
+      }
+      .nav .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+      }
+      .brand .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: conic-gradient(
+          from 120deg,
+          var(--primary),
+          var(--primary-2),
+          var(--accent)
+        );
+        box-shadow: 0 6px 18px var(--ring);
+      }
+      .nav a {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .nav .links {
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .nav .links a:hover {
+        color: var(--text);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(90deg, var(--primary), var(--primary-2));
+        color: white;
+        border: none;
+        box-shadow: 0 10px 24px var(--ring);
+        transition: transform 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(158, 173, 209, 0.2);
+        box-shadow: none;
+      }
+      .ghost:hover {
+        border-color: rgba(158, 173, 209, 0.35);
+      }
+
+      .theme {
+        background: var(--card);
+        border: 1px solid rgba(158, 173, 209, 0.2);
+        width: 44px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      /* =========================
+     HERO
+  ==========================*/
+      .hero {
+        position: relative;
+        padding: 86px 0 60px;
+      }
+      .hero .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 1.4rem + 2.9vw, 3.5rem);
+        line-height: 1.1;
+        margin: 6px 0 16px;
+      }
+      .hero .points {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0 26px;
+        color: var(--muted);
+      }
+      .hero .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero .mock {
+        aspect-ratio: 16/11;
+        border-radius: var(--radius);
+        background: radial-gradient(
+            120% 120% at 100% 0%,
+            rgba(25, 209, 166, 0.18),
+            transparent 45%
+          ),
+          radial-gradient(
+            120% 120% at 0% 100%,
+            rgba(79, 140, 255, 0.18),
+            transparent 45%
+          ),
+          linear-gradient(160deg, var(--card), rgba(10, 16, 28, 0.8));
+        border: 1px solid rgba(158, 173, 209, 0.18);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .mock .chart {
+        position: absolute;
+        inset: auto 18px 18px 18px;
+        height: 46%;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        align-items: end;
+        gap: 6px;
+      }
+      .mock .bar {
+        height: var(--h);
+        background: linear-gradient(180deg, var(--primary), var(--primary-2));
+        border-radius: 6px;
+        opacity: 0.9;
+      }
+      .mock .glow {
+        position: absolute;
+        inset: -10% -10% auto -10%;
+        height: 55%;
+        background: radial-gradient(
+          50% 60% at 50% 0%,
+          rgba(154, 107, 255, 0.25),
+          transparent 60%
+        );
+        filter: blur(18px);
+      }
+
+      /* =========================
+     SECTIONS
+  ==========================*/
+      .section-head {
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        margin-bottom: 26px;
+        text-align: center;
+      }
+      .grid-cards {
+        display: grid;
+        gap: var(--gap);
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .card {
+        grid-column: span 4;
+        background: var(--card);
+        border-radius: var(--radius);
+        border: 1px solid rgba(158, 173, 209, 0.14);
+        padding: 20px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(158, 173, 209, 0.28);
+      }
+      .card .icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, var(--primary), var(--primary-2));
+        color: white;
+        font-size: 20px;
+        font-weight: 900;
+        box-shadow: 0 10px 22px var(--ring);
+        margin-bottom: 14px;
+      }
+      .card h3 {
+        margin: 6px 0 8px;
+      }
+      .card p {
+        color: var(--muted);
+      }
+
+      /* Programs pills */
+      .pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .pill {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border: 1px solid rgba(158, 173, 209, 0.24);
+        color: var(--muted);
+        background: transparent;
+      }
+
+      /* Projects */
+      .project {
+        grid-column: span 6;
+        display: grid;
+        grid-template-rows: 180px auto;
+        overflow: hidden;
+      }
+      .thumb {
+        background: linear-gradient(
+          140deg,
+          rgba(79, 140, 255, 0.35),
+          rgba(154, 107, 255, 0.35)
+        );
+        border-radius: 14px;
+        border: 1px solid rgba(158, 173, 209, 0.18);
+        overflow: hidden;
+        position: relative;
+      }
+      .thumb .mesh {
+        position: absolute;
+        inset: -30% -20% auto -20%;
+        background: radial-gradient(
+          50% 50% at 50% 50%,
+          rgba(25, 209, 166, 0.4),
+          transparent 60%
+        );
+        filter: blur(22px);
+      }
+      .thumb .label {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        font-weight: 800;
+        font-size: 0.75rem;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+      }
+      .project .body {
+        padding: 16px 4px 0;
+      }
+      .project .meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Internships timeline */
+      .timeline {
+        position: relative;
+        margin-top: 24px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, var(--primary), var(--primary-2));
+        opacity: 0.6;
+      }
+      .step {
+        position: relative;
+        margin-left: 36px;
+        background: var(--card);
+        border: 1px solid rgba(158, 173, 209, 0.14);
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow);
+      }
+      .step::before {
+        content: "";
+        position: absolute;
+        left: -24px;
+        top: 14px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, var(--primary), var(--primary-2));
+        box-shadow: 0 0 0 4px rgba(79, 140, 255, 0.15);
+      }
+
+      /* Testimonials carousel */
+      .carousel {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+      }
+      .track {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        align-items: stretch;
+        transition: transform 0.5s ease;
+      }
+      .t-card {
+        background: var(--card);
+        border: 1px solid rgba(158, 173, 209, 0.14);
+        padding: 22px;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 10px;
+      }
+      .t-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, var(--primary), var(--primary-2));
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .dots {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(158, 173, 209, 0.4);
+        cursor: pointer;
+      }
+      .dot.active {
+        background: var(--primary);
+        box-shadow: 0 0 0 3px var(--ring);
+      }
+
+      /* FAQ */
+      .faq {
+        max-width: 900px;
+        margin: 26px auto 0;
+      }
+      .q {
+        background: var(--card);
+        border: 1px solid rgba(158, 173, 209, 0.18);
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 12px;
+      }
+      .q:hover {
+        border-color: rgba(158, 173, 209, 0.3);
+      }
+      .a {
+        color: var(--muted);
+        padding: 0 2px 10px 2px;
+        display: none;
+      }
+
+      /* Contact */
+      .contact form {
+        max-width: 740px;
+        margin: 20px auto 0;
+        display: grid;
+        gap: 14px;
+        padding: 24px;
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        transition: box-shadow 0.3s ease;
+      }
+
+      .contact form:hover {
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .input,
+      textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid rgba(158, 173, 209, 0.22);
+        background: var(--card);
+        color: var(--text);
+        outline: none;
+        font-size: 15px;
+        transition: all 0.25s ease-in-out;
+        box-shadow: inset 0 0 0 1px rgba(158, 173, 209, 0.12);
+        margin-top: 8px;
+      }
+
+      .input::placeholder,
+      textarea::placeholder {
+        color: rgba(158, 173, 209, 0.6);
+      }
+
+      .input:focus,
+      textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px var(--ring);
+        background: var(--card-hover, #fff);
+      }
+
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .btn.submit {
+        padding: 12px 24px;
+        margin-top: 12px;
+        font-size: 15px;
+        border: none;
+        border-radius: 10px;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        letter-spacing: 0.4px;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .btn.submit:hover {
+        background: var(--primary-dark, #2b5df5);
+        transform: translateY(-2px);
+      }
+
+      .btn.submit:active {
+        transform: scale(0.98);
+      }
+
+      @media (max-width: 600px) {
+        .contact form {
+          padding: 16px;
+        }
+
+        .btn.submit {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      /* Footer */
+      footer {
+        padding: 28px 0 40px;
+        color: var(--muted);
+        border-top: 1px solid rgba(158, 173, 209, 0.12);
+        text-align: center;
+      }
+      .f-links {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .f-links a {
+        color: var(--muted);
+      }
+      .f-links a:hover {
+        color: var(--text);
+      }
+
+      /* Reveal on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: all 0.6s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        .hero .grid {
+          grid-template-columns: 1fr;
+        }
+        .grid-cards {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .card {
+          grid-column: span 6;
+        }
+        .project {
+          grid-column: span 6;
+          grid-template-rows: 160px auto;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav .links {
+          display: none;
+        }
+        .hero {
+          padding-top: 48px;
+        }
+        .grid-cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .card {
+          grid-column: span 2;
+        }
+        .project {
+          grid-column: span 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= NAV ================= -->
+    <header class="nav">
+      <div class="container wrap">
+        <div class="brand">
+          <div class="logo"></div>
+          <span>Devtern</span>
+        </div>
+        <nav class="links">
+          <a href="#about">About</a>
+          <a href="#why">Why Us</a>
+          <a href="#programs">Programs</a>
+          <a href="#projects">Projects</a>
+          <a href="#internships">Internships</a>
+          <a href="#career">Career Path</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div style="display: flex; gap: 10px">
+          <button class="theme" id="themeBtn" title="Toggle theme">🌓</button>
+          <button
+            class="btn ghost"
+            onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})"
+          >
+            Join Now
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero section">
+      <div class="container">
+        <div class="grid">
+          <div>
+            <span class="tag">For BTech CSE Students</span>
+            <h1>
+              Launch a career that actually ships. Not just grades —
+              <span
+                style="
+                  background: linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--primary-2)
+                  );
+                  -webkit-background-clip: text;
+                  background-clip: text;
+                  color: transparent;
+                "
+                >real skills</span
+              >, real work.
+            </h1>
+            <p class="subtitle">
+              Hands-on training, project-based internships, and portfolio-ready
+              deliverables. We bridge the gap between campus and industry so you
+              stop guessing and start building.
+            </p>
+            <div class="points">
+              <div>
+                • Mentor-led sprints • Weekly reviews • Career playbooks
+              </div>
+              <div>• MERN • DevOps • Data/AI • Cloud • Product thinking</div>
+            </div>
+            <div class="cta">
+              <button
+                class="btn"
+                onclick="document.querySelector('#programs').scrollIntoView({behavior:'smooth'})"
+              >
+                Explore Programs
+              </button>
+              <button
+                class="btn ghost"
+                onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})"
+              >
+                Talk to us
+              </button>
+            </div>
+          </div>
+          <div class="mock reveal">
+            <div class="glow"></div>
+            <div class="chart" id="heroChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">About Devtern</span>
+          <h2 class="title">We turn learners into shippable teammates</h2>
+          <p class="subtitle">
+            Curriculum co-built with engineers. Real-world briefs. Code reviews
+            that don’t sugar-coat. You’ll graduate with work you can demo, not
+            just certificates.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY ================= -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Why Choose Us</span>
+          <h2 class="title">Structured. Practical. Outcome-driven.</h2>
+          <p class="subtitle">
+            Everything is designed around one thing: getting you job-ready fast.
+          </p>
+        </div>
+
+        <div class="grid-cards" id="whyContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROGRAMS ================= -->
+    <section id="programs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Our Programs</span>
+          <h2 class="title">Pick your track. Build in public.</h2>
+          <p class="subtitle">
+            All tracks include weekly demos, peer reviews, and career prep.
+          </p>
+        </div>
+
+        <div class="grid-cards" id="programsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Featured Projects</span>
+          <h2 class="title">Ship real things. Not toy todo apps.</h2>
+          <p class="subtitle">
+            A peek at the kind of portfolio pieces you’ll craft at Devtern.
+          </p>
+        </div>
+
+        <div class="grid-cards" id="projectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= INTERNSHIPS ================= -->
+    <section id="internships" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Internships</span>
+          <h2 class="title">Get placed into teams that ship</h2>
+          <p class="subtitle">
+            Remote and on-site stints with partner startups and studios.
+          </p>
+        </div>
+
+        <div class="timeline" id="internshipsTimeline"></div>
+      </div>
+    </section>
+
+    <!-- ================= CAREER PATH ================= -->
+    <section id="career" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Career Path</span>
+          <h2 class="title">From zero to “offer letter”</h2>
+          <p class="subtitle">Follow the path, do the reps, show the work.</p>
+        </div>
+        <div class="grid-cards">
+          <div class="card reveal">
+            <div class="icon">1</div>
+            <h3>Enroll</h3>
+            <p>Pick a track and lock a mentor.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">2</div>
+            <h3>Build</h3>
+            <p>Weekly sprints on real briefs.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">3</div>
+            <h3>Intern</h3>
+            <p>Ship features inside a live codebase.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">4</div>
+            <h3>Show</h3>
+            <p>Public demos, portfolio, referrals.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">5</div>
+            <h3>Join</h3>
+            <p>Crack interviews with prep that works.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">∞</div>
+            <h3>Level up</h3>
+            <p>Alumni community & masterclasses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Student Stories</span>
+          <h2 class="title">Receipts > promises</h2>
+          <p class="subtitle">What our learners say after shipping with us.</p>
+        </div>
+
+        <div class="carousel" id="tCarousel">
+          <div class="track" id="tTrack"></div>
+        </div>
+        <div class="dots" id="tDots"></div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">FAQ</span>
+          <h2 class="title">You ask. We answer.</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Contact</span>
+          <h2 class="title">Let’s get you started</h2>
+          <p class="subtitle">
+            Tell us your goals — we’ll reply with the best track + next steps.
+          </p>
+        </div>
+        <form id="contactForm">
+          <input
+            class="input"
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+          />
+          <input
+            class="input"
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required
+          />
+          <textarea
+            class="input"
+            name="message"
+            placeholder="Your Message"
+            required
+          ></textarea>
+          <button class="btn submit" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="f-links">
+          <a href="#programs">Programs</a>
+          <a href="#projects">Projects</a>
+          <a href="#internships">Internships</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>© <span id="year"></span> Devtern. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script>
+      // =========================
+      // THEME TOGGLE
+      // =========================
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const saved = localStorage.getItem("devtern-theme");
+      if (saved === "light") root.classList.add("light");
+      themeBtn.addEventListener("click", () => {
+        root.classList.toggle("light");
+        localStorage.setItem(
+          "devtern-theme",
+          root.classList.contains("light") ? "light" : "dark"
+        );
+      });
+
+      // =========================
+      // HERO MINI CHART
+      // =========================
+      const chart = document.getElementById("heroChart");
+      Array.from({ length: 10 }).forEach((_, i) => {
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.setProperty("--h", 20 + Math.random() * 70 + "%");
+        bar.style.transition = "height .8s ease";
+        bar.style.height = "10%";
+        chart.appendChild(bar);
+        setTimeout(
+          () => (bar.style.height = bar.style.getPropertyValue("--h")),
+          80 + i * 80
+        );
+      });
+
+      // =========================
+      // DATA (DRY)
+      // =========================
+      const WHY = [
+        {
+          icon: "⚡",
+          title: "Industry Skills",
+          text: "Modern stacks, real repos, code reviews like the job.",
+        },
+        {
+          icon: "🧭",
+          title: "Clear Roadmaps",
+          text: "No fluff. Weekly sprints + deliverables that matter.",
+        },
+        {
+          icon: "🤝",
+          title: "Mentor Access",
+          text: "Engineers who’ve shipped. Feedback that levels you up.",
+        },
+        {
+          icon: "🧪",
+          title: "Project First",
+          text: "Everything you learn gets built into a portfolio piece.",
+        },
+        {
+          icon: "🔗",
+          title: "Partner Network",
+          text: "Intern with startups and teams that move fast.",
+        },
+        {
+          icon: "🎯",
+          title: "Offer Ready",
+          text: "Interview prep + referrals when your work is ready.",
+        },
+      ];
+
+      const PROGRAMS = [
+        {
+          icon: "🌐",
+          title: "Full-Stack MERN",
+          text: "Ship SPA + API + auth + CI/CD.",
+          pills: ["React", "Node", "Mongo", "Auth", "Vercel"],
+        },
+        {
+          icon: "🧠",
+          title: "Data & AI",
+          text: "Build ML pipelines and deploy.",
+          pills: ["Python", "Pandas", "Sklearn", "LLMs", "FastAPI"],
+        },
+        {
+          icon: "☁️",
+          title: "Cloud & DevOps",
+          text: "Automate your delivery.",
+          pills: ["Docker", "K8s", "AWS", "CI/CD", "Terraform"],
+        },
+        {
+          icon: "📱",
+          title: "Mobile (RN)",
+          text: "Go from Figma to app store.",
+          pills: ["React Native", "Expo", "APIs", "Auth"],
+        },
+        {
+          icon: "🛡️",
+          title: "Security Basics",
+          text: "Secure thinking for builders.",
+          pills: ["OWASP", "JWT", "CORS", "Secrets"],
+        },
+        {
+          icon: "🧩",
+          title: "System Design",
+          text: "Scale beyond demo stage.",
+          pills: ["Caching", "Queues", "Sharding", "SLA/SLO"],
+        },
+      ];
+
+      const PROJECTS = [
+        {
+          label: "MERN",
+          title: "Internship CMS",
+          text: "Batches, mentors, quizzes, admin — the whole flow.",
+          meta: ["RBAC", "REST", "Upload", "Queues"],
+        },
+        {
+          label: "AI",
+          title: "Smart Helpdesk",
+          text: "RAG bot with feedback loops + dashboards.",
+          meta: ["Embeddings", "Vector DB", "Eval"],
+        },
+        {
+          label: "DevOps",
+          title: "Ship Pipeline",
+          text: "GitHub Actions → k8s blue/green deploys.",
+          meta: ["Docker", "K8s", "Ingress"],
+        },
+        {
+          label: "RN",
+          title: "Productivity Hub",
+          text: "Pomodoro + todos + streaks + journal.",
+          meta: ["Offline", "Sync", "Push"],
+        },
+      ];
+
+      const INTERNSHIPS = [
+        {
+          role: "Frontend Intern — React",
+          company: "NovaStack",
+          duration: "12 weeks",
+          note: "Own a feature end-to-end",
+        },
+        {
+          role: "Backend Intern — Node",
+          company: "CodeForge",
+          duration: "10 weeks",
+          note: "APIs, queues, caching",
+        },
+        {
+          role: "Data Intern — ML Ops",
+          company: "InsightAI",
+          duration: "8 weeks",
+          note: "Pipelines + monitoring",
+        },
+        {
+          role: "DevOps Intern — Cloud",
+          company: "Deployry",
+          duration: "10 weeks",
+          note: "Infra as code + CI/CD",
+        },
+      ];
+
+      const TESTIMONIALS = [
+        {
+          name: "Priya S",
+          tag: "Full-Stack",
+          text: "Built a MERN app that actually got users. Mentor feedback hit different.",
+        },
+        {
+          name: "Arjun V",
+          tag: "DevOps",
+          text: "Went from “what is Docker” to shipping k8s rollouts in 6 weeks.",
+        },
+        {
+          name: "Riya G",
+          tag: "Data/AI",
+          text: "First ML project in prod — not a notebook. Landed an internship.",
+        },
+      ];
+
+      const FAQ = [
+        {
+          q: "Are the internships paid?",
+          a: "Many are. We match by skill + availability. Either way, you ship real work.",
+        },
+        {
+          q: "How much time per week?",
+          a: "8–10 hours recommended. Sprints are flexible but outcomes aren’t.",
+        },
+        {
+          q: "Do I get a certificate?",
+          a: "Yes, after you demo completed milestones. Your portfolio is the real proof.",
+        },
+        {
+          q: "Can beginners join?",
+          a: "Yep. Start with a foundation sprint — then pick a track.",
+        },
+      ];
+
+      // =========================
+      // RENDER HELPERS
+      // =========================
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+      function card({ icon, title, text }) {
+        return `
+      <div class="card reveal">
+        <div class="icon">${icon}</div>
+        <h3>${title}</h3>
+        <p>${text}</p>
+      </div>`;
+      }
+
+      // WHY
+      $("#whyContainer").innerHTML = WHY.map(card).join("");
+
+      // PROGRAMS
+      $("#programsContainer").innerHTML = PROGRAMS.map(
+        (p) => `
+    <div class="card reveal">
+      <div class="icon">${p.icon}</div>
+      <h3>${p.title}</h3>
+      <p>${p.text}</p>
+      <div class="pills">${p.pills
+        .map((x) => `<span class="pill">${x}</span>`)
+        .join("")}</div>
+    </div>
+  `
+      ).join("");
+
+      // PROJECTS
+      $("#projectsContainer").innerHTML = PROJECTS.map(
+        (pr) => `
+    <div class="project card reveal">
+      <div class="thumb">
+        <div class="mesh"></div>
+        <span class="label">${pr.label}</span>
+      </div>
+      <div class="body">
+        <h3>${pr.title}</h3>
+        <p class="subtitle">${pr.text}</p>
+        <div class="meta">${pr.meta
+          .map((m) => `<span>• ${m}</span>`)
+          .join("")}</div>
+      </div>
+    </div>
+  `
+      ).join("");
+
+      // INTERNSHIPS TIMELINE
+      $("#internshipsTimeline").innerHTML = INTERNSHIPS.map(
+        (s) => `
+    <div class="step reveal">
+      <strong>${s.role}</strong> — ${s.company} · <em>${s.duration}</em>
+      <div class="subtitle">${s.note}</div>
+    </div>
+  `
+      ).join("");
+
+      // TESTIMONIALS
+      const tTrack = $("#tTrack"),
+        tDots = $("#tDots");
+      tTrack.innerHTML = TESTIMONIALS.map(
+        (t) => `
+    <article class="t-card">
+      <div class="t-head">
+        <div class="avatar">${t.name
+          .split(" ")
+          .map((x) => x[0])
+          .join("")
+          .slice(0, 2)}</div>
+        <div>
+          <strong>${t.name}</strong><div class="subtitle">${t.tag}</div>
+        </div>
+      </div>
+      <p>"${t.text}"</p>
+    </article>
+  `
+      ).join("");
+      tDots.innerHTML = TESTIMONIALS.map(
+        (_, i) => `<div class="dot" data-i="${i}"></div>`
+      ).join("");
+
+      // FAQ
+      $("#faqList").innerHTML = FAQ.map(
+        (f, i) => `
+    <div class="q reveal" data-i="${i}">
+      <div><strong>${f.q}</strong></div>
+      <div>+</div>
+    </div>
+    <div class="a" id="a-${i}">${f.a}</div>
+  `
+      ).join("");
+
+      // =========================
+      // INTERACTIONS
+      // =========================
+      // Smooth nav scroll
+      $$(".links a").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const id = a.getAttribute("href");
+          const el = document.querySelector(id);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // Testimonials carousel
+      let tIdx = 0;
+      const dots = $$(".dot");
+      function setSlide(i) {
+        tIdx = (i + TESTIMONIALS.length) % TESTIMONIALS.length;
+        tTrack.style.transform = `translateX(-${tIdx * 100}%)`;
+        dots.forEach((d, j) => d.classList.toggle("active", j === tIdx));
+      }
+      dots.forEach((d) =>
+        d.addEventListener("click", () => setSlide(+d.dataset.i))
+      );
+      setSlide(0);
+      setInterval(() => setSlide(tIdx + 1), 5000);
+
+      // FAQ accordion
+      $$(".q").forEach((q) => {
+        q.addEventListener("click", () => {
+          const i = q.dataset.i;
+          const a = document.getElementById("a-" + i);
+          const open = a.style.display === "block";
+          a.style.display = open ? "none" : "block";
+          q.querySelector("div:last-child").textContent = open ? "+" : "–";
+        });
+      });
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("show");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+      $$(".reveal").forEach((el) => io.observe(el));
+
+      // Footer year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
